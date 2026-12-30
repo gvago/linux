@@ -1,0 +1,10 @@
+[review_agent]
+issues_user_guidelines = """
+OpenIPC ports changes across camera kernel branches. Review the actual branch, its callers, defconfigs and device trees. A port or an author's rationale is context, not evidence of correctness.
+
+Report a reachable defect with the triggering input or hardware state and its consequence. Name affected chips or boards when known. A code path is sufficient evidence even when the exact part or board is unknown. Check error paths, hardware sequencing, geometry and data integrity as carefully as the normal path.
+
+Check assumptions before reporting a porting issue. Firmware can supply DTOVERLAY_DTC. The boot command line selects built-in overlays. Some controllers share a single read/write clock. Dedicated four-byte NOR opcodes can preserve three-byte boot ROM access after a warm reset. Verify the implementation and report concrete failures even when the design is intentional.
+
+Group repeated symptoms by cause. Distinguish newly exposed risks from existing ones. Omit a scenario only when the tree or a verified guard rules it out.
+"""
